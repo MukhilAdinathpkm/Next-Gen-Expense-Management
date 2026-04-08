@@ -1,62 +1,66 @@
 **Compliance Report**
 
 **Introduction:**
-The purpose of this report is to provide an overview of the company's expense compliance for the given period. The report highlights the total expenses, compliant vs non-compliant count, violations and reasons, overall compliance percentage, and recommendations for improvement.
+The purpose of this report is to provide an overview of the company's expense compliance for the given period. The report highlights the total expenses, compliant and non-compliant transactions, violations, and recommendations for improvement.
 
-**Total Expenses:**
-The total expenses for the given period are: $16632 + $1295 + $2165 + $1949 + $2190 = $23231.
+**Summary:**
 
-**Compliant vs Non-Compliant Count:**
-Based on the provided data, there are 0 compliant expenses and 5 non-compliant expenses.
+* Total Expenses: $143,191
+* Compliant Transactions: 2
+* Non-Compliant Transactions: 20
+* Overall Compliance Percentage: 9.09%
 
 **Violations and Reasons:**
-The following are the violations and reasons for non-compliance:
 
-1. Transaction Date: 2025-04-01
-   - Amount: $16632
-   - Vendor: Air India
-   - Reasons: 
-     * Amount exceeds the limit for Travel category
-     * Expense category is unknown, it should be categorized as Travel
+1. Invalid Expense Categories:
+	* "Meetings" is not a valid category.
+	* "Office Supplies" is not a valid category.
+	* "Conferences" is not a valid category.
+	* "Unknown" category is not valid.
+2. Exceeding Limits:
+	* Travel: 6 transactions exceeded the limit of $15,000.
+	* Meals: 4 transactions exceeded the limit of $1,500.
+	* Communications: 3 transactions exceeded the limit of $3,000.
+3. Non-Approved Vendors:
+	* "FunWorld" is not an approved vendor for Entertainment.
+	* "Indigo Airlines" is not approved for hotel accommodation.
+4. Personal Expenses:
+	* 5 transactions had an "Is_Personal" flag set to True, indicating potential personal expenses.
+5. Miscellaneous:
+	* "Expense category 'Office Expenses' is not valid for this type of expense" (2 transactions).
 
-2. Transaction Date: 2025-04-15
-   - Amount: $1295
-   - Vendor: FunWorld
-   - Reasons: 
-     * Vendor is not approved for Entertainment category
-     * Is_Personal is true, which means this expense is personal and not for business purpose
+**Transaction Details:**
 
-3. Transaction Date: 2025-04-17
-   - Amount: $2165
-   - Vendor: Dominos
-   - Reasons: 
-     * Amount exceeds the limit for Meals category
-     * Expense category is unknown, it should be categorized as Meals
-     * Is_Personal is true, which means this expense is personal and not for business purpose
-
-4. Transaction Date: 2025-03-18
-   - Amount: $1949
-   - Vendor: Vodafone
-   - Reasons: 
-     * Expense category is unknown, it should be categorized as Communications
-
-5. Transaction Date: 2025-03-10
-   - Amount: $2190
-   - Vendor: KFC
-   - Reasons: 
-     * Amount exceeds the limit for Meals category
-     * Expense category is unknown, it should be categorized as Meals
-
-**Overall Compliance Percentage:**
-The overall compliance percentage is 0% (0 compliant expenses out of 5 total expenses).
+| Transaction Date | Payment Type | Business Purpose | Amount | Expense Category | Compliant | Reasons |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2025-04-01 | Company Paid | Client meeting travel | $16,632 | Meetings | False | Invalid category, exceeds travel limit |
+| 2025-04-15 | Out-of-pocket | Team outing | $1,295 | Entertainment | False | Non-approved vendor, personal expense |
+| 2025-04-17 | Out-of-pocket | Client meeting meal | $2,165 | Unknown | False | Invalid category, exceeds meals limit, personal expense |
+| 2025-03-18 | Company Paid | Internet subscription | $1,949 | Communications | True | - |
+| 2025-03-10 | Company Paid | Team dinner | $2,190 | Meals | False | Exceeds meals limit |
+| 2025-01-16 | Company Paid | Printer ink | $2,000 | Unknown | False | Invalid category |
+| 2025-02-05 | IBCP | Conference travel | $21,425 | Travel | False | Exceeds travel limit |
+| 2025-03-14 | IBCP | Team lunch | $2,218 | Meals | False | Exceeds meals limit |
+| 2025-03-27 | Out-of-pocket | Monthly mobile bill | $4,028 | Communications | False | Exceeds communications limit, personal expense |
+| 2025-04-09 | Company Paid | Monthly mobile bill | $2,381 | Communications | False | Incorrect reason (amount is below limit) |
+| 2025-06-08 | IBCP | Conference travel | $15,677 | Travel | False | Exceeds travel limit |
+| 2025-06-18 | Company Paid | Laptop purchase | $2,412 | Office Supplies | False | Invalid category |
+| 2025-03-24 | Company Paid | Hotel accommodation | $17,587 | Unknown | False | Invalid category, non-approved vendor |
+| 2025-07-16 | IBCP | Team communication tools | $4,030 | Unknown | False | Invalid category, exceeds communications limit |
+| 2025-03-25 | Company Paid | Office stationery | $1,442 | Unknown | False | Invalid category |
+| 2025-02-05 | IBCP | Breakfast with client | $1,945 | Office Expenses | False | Invalid category for expense type |
+| 2025-07-22 | IBCP | Breakfast with client | $1,043 | Office Expenses | False | Invalid category for expense type |
+| 2025-05-22 | Company Paid | Team lunch | $1,905 | Meals | True | - |
+| 2025-02-25 | Company Paid | Team communication tools | $2,141 | Unknown | False | Invalid category |
+| 2025-06-27 | Company Paid | Conference travel | $19,014 | Conferences | False | Invalid category, exceeds travel limit |
 
 **Recommendations:**
-To improve compliance, the following recommendations are made:
 
-1. Ensure that all expenses are properly categorized and comply with the approved vendor list.
-2. Verify that the amount of each expense does not exceed the specified limit for the respective category.
-3. Ensure that all expenses are for business purposes and not personal.
-4. Provide training to employees on the company's expense policy and procedures to ensure that they understand what is expected of them.
-5. Regularly review and audit expenses to identify and address any compliance issues in a timely manner.
+1. Educate employees on valid expense categories and approved vendors.
+2. Implement a system to track and monitor expenses in real-time to prevent exceeding limits.
+3. Review and update the company's expense policy to include clear guidelines on personal expenses and valid categories.
+4. Provide training to employees on the proper use of the "Is_Personal" flag.
+5. Conduct regular audits to ensure compliance with the company's expense policy.
 
-By implementing these recommendations, the company can improve its compliance rate and reduce the risk of non-compliant expenses.
+**Conclusion:**
+The company's overall compliance percentage is 9.09%, indicating a need for improvement. The majority of non-compliant transactions were due to invalid expense categories, exceeding limits, and non-approved vendors. By implementing the recommended measures, the company can improve its compliance and reduce the risk of non-compliant expenses.

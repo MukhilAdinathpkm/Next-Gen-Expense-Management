@@ -35,7 +35,7 @@ def safe_extract(response, keys):
 
 
 def run_model_pipeline(excel_path: str, output_path: str,pipe):
-    df = pd.read_excel(excel_path).head(5)
+    df = pd.read_excel(excel_path)
     results = []
 
     print("Excel is read")

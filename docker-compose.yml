@@ -1,6 +1,15 @@
 version: "3.8"
 
 services:
+  mongodb:
+    image: mongo:7
+    container_name: expense-mongodb
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
   backend:
     build:
       context: .
@@ -10,9 +19,14 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - GROQ_API_KEY=${GROQ_API_KEY}
+      - MONGODB_URI=mongodb://mongodb:27017
+      - DB_NAME=expense_app
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
     volumes:
       - ./server/data:/app/data
       - ./server/outputs:/app/outputs
+    depends_on:
+      - mongodb
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
       interval: 30s
@@ -32,5 +46,6 @@ services:
       - backend
 
 volumes:
+  mongo_data:
   data:
   outputs:

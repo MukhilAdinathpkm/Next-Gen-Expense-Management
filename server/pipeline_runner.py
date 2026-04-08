@@ -17,6 +17,7 @@ def run_analysis(
     excel_input_path: str | Path,
     categorized_json_path: str | Path = DEFAULT_CATEGORIZED_JSON,
     final_report_path: str | Path = DEFAULT_FINAL_REPORT_PATH,
+    policy_pdf_path: str | Path | None = None,
     pipe=None,
 ):
     excel_input = Path(excel_input_path)
@@ -30,4 +31,8 @@ def run_analysis(
         pipe = load_model()
 
     run_model_pipeline(str(excel_input), str(categorized_json), pipe)
-    return run_crewai_pipeline(str(categorized_json), str(final_report))
+    return run_crewai_pipeline(
+        str(categorized_json),
+        str(final_report),
+        str(policy_pdf_path) if policy_pdf_path else None,
+    )

@@ -2,9 +2,11 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Zap, TrendingUp, Shield, Sparkles } from 'lucide-react'
 import FloatingOrbs from '../components/3D/FloatingOrbs'
+import useAuthStore from '../store/authStore'
 
 export default function Dashboard() {
   const navigate = useNavigate()
+  const user = useAuthStore((s) => s.user)
 
   const features = [
     {
@@ -59,10 +61,10 @@ export default function Dashboard() {
             </p>
 
             <button
-              onClick={() => navigate('/upload')}
+              onClick={() => navigate(user?.role === 'admin' ? '/admin/analytics' : '/upload')}
               className="gradient-btn px-8 py-4 rounded-lg text-white font-semibold flex items-center gap-3 mx-auto shadow-2xl shadow-purple-500/50 hover:shadow-purple-500/70 transition-all"
             >
-              Get Started
+              {user?.role === 'admin' ? 'View Employee Analytics' : 'Get Started'}
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>

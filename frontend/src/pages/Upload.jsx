@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import toast from "react-hot-toast";
 import {
   Upload as UploadIcon,
@@ -10,6 +9,7 @@ import {
   File,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import { expenseAPI } from "../api/client";
 
 export default function Upload() {
   const navigate = useNavigate();
@@ -50,12 +50,9 @@ export default function Upload() {
     setLoading(true);
     setUploadStage("uploading");
     setUploadProgress(0);
-    const formData = new FormData();
-    formData.append("file", file);
 
     try {
-      const response = await axios.post("/api/upload", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
+      await expenseAPI.uploadFile(file, {
         onUploadProgress: (progressEvent) => {
           if (!progressEvent.total) {
             return;

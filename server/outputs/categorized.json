@@ -6,7 +6,7 @@
         "Amount": 16632,
         "Date Range": "2025-04-01 to 2025-04-02",
         "Vendor": "Air India",
-        "Expense Category": "Unknown",
+        "Expense Category": "Meetings",
         "Is_Personal": false
     },
     {
@@ -36,7 +36,7 @@
         "Amount": 1949,
         "Date Range": "2025-03-18 to 2025-03-19",
         "Vendor": "Vodafone",
-        "Expense Category": "Unknown",
+        "Expense Category": "Communications",
         "Is_Personal": false
     },
     {
@@ -46,7 +46,157 @@
         "Amount": 2190,
         "Date Range": "2025-03-10 to 2025-03-10",
         "Vendor": "KFC",
+        "Expense Category": "Meals",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-01-16T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Printer ink",
+        "Amount": 2000,
+        "Date Range": "2025-01-16 to 2025-01-18",
+        "Vendor": "Office Depot",
         "Expense Category": "Unknown",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-02-05T00:00:00",
+        "Payment Type": "IBCP",
+        "Business Purpose": "Conference travel",
+        "Amount": 21425,
+        "Date Range": "2025-02-05 to 2025-02-06",
+        "Vendor": "Air India",
+        "Expense Category": "Travel",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-03-14T00:00:00",
+        "Payment Type": "IBCP",
+        "Business Purpose": "Team lunch",
+        "Amount": 2218,
+        "Date Range": "2025-03-14 to 2025-03-14",
+        "Vendor": "Taj Restaurant",
+        "Expense Category": "Meals",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-03-27T00:00:00",
+        "Payment Type": "Out-of-pocket",
+        "Business Purpose": "Monthly mobile bill",
+        "Amount": 4028,
+        "Date Range": "2025-03-27 to 2025-03-29",
+        "Vendor": "Jio",
+        "Expense Category": "Communications",
+        "Is_Personal": true
+    },
+    {
+        "Transaction Date": "2025-04-09T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Monthly mobile bill",
+        "Amount": 2381,
+        "Date Range": "2025-04-09 to 2025-04-09",
+        "Vendor": "Vodafone",
+        "Expense Category": "Communications",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-06-08T00:00:00",
+        "Payment Type": "IBCP",
+        "Business Purpose": "Conference travel",
+        "Amount": 15677,
+        "Date Range": "2025-06-08 to 2025-06-10",
+        "Vendor": "Air India",
+        "Expense Category": "Travel",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-06-18T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Laptop purchase",
+        "Amount": 2412,
+        "Date Range": "2025-06-18 to 2025-06-21",
+        "Vendor": "Amazon Business",
+        "Expense Category": "Office Supplies",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-03-24T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Hotel accommodation",
+        "Amount": 17587,
+        "Date Range": "2025-03-24 to 2025-03-24",
+        "Vendor": "Indigo Airlines",
+        "Expense Category": "Unknown",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-07-16T00:00:00",
+        "Payment Type": "IBCP",
+        "Business Purpose": "Team communication tools",
+        "Amount": 4030,
+        "Date Range": "2025-07-16 to 2025-07-17",
+        "Vendor": "BSNL",
+        "Expense Category": "Unknown",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-03-25T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Office stationery",
+        "Amount": 1442,
+        "Date Range": "2025-03-25 to 2025-03-25",
+        "Vendor": "Amazon Business",
+        "Expense Category": "Unknown",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-02-05T00:00:00",
+        "Payment Type": "IBCP",
+        "Business Purpose": "Breakfast with client",
+        "Amount": 1945,
+        "Date Range": "2025-02-05 to 2025-02-05",
+        "Vendor": "KFC",
+        "Expense Category": "Office Expenses",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-07-22T00:00:00",
+        "Payment Type": "IBCP",
+        "Business Purpose": "Breakfast with client",
+        "Amount": 1043,
+        "Date Range": "2025-07-22 to 2025-07-22",
+        "Vendor": "Subway",
+        "Expense Category": "Office Expenses",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-05-22T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Team lunch",
+        "Amount": 1905,
+        "Date Range": "2025-05-22 to 2025-05-23",
+        "Vendor": "Taj Restaurant",
+        "Expense Category": "Meals",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-02-25T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Team communication tools",
+        "Amount": 2141,
+        "Date Range": "2025-02-25 to 2025-02-26",
+        "Vendor": "Airtel",
+        "Expense Category": "Unknown",
+        "Is_Personal": false
+    },
+    {
+        "Transaction Date": "2025-06-27T00:00:00",
+        "Payment Type": "Company Paid",
+        "Business Purpose": "Conference travel",
+        "Amount": 19014,
+        "Date Range": "2025-06-27 to 2025-06-30",
+        "Vendor": "Marriott",
+        "Expense Category": "Conferences",
         "Is_Personal": false
     }
 ]

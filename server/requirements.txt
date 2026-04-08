@@ -10,8 +10,16 @@ sentence-transformers
 faiss-cpu
 groq
 langchain-groq
-dotenv
+python-dotenv
 litellm
-dotenv
 fastapi
 uvicorn
+python-multipart
+# Auth
+motor
+python-jose[cryptography]
+passlib[bcrypt]
+email-validator
+pymongo
+python-docx
+fpdf2

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import {
   PieChart,
   Pie,
@@ -15,14 +14,20 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Download, RefreshCw, Home, Loader } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import DataOrbit from "../components/3D/DataOrbit";
 import toast from "react-hot-toast";
+import { expenseAPI } from "../api/client";
+
+const NO_ANALYSIS_TOAST_ID = "no-analysis-yet";
 
 export default function Results() {
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
+  const [downloadFormat, setDownloadFormat] = useState("txt");
   const [activeTab, setActiveTab] = useState("overview");
 
   useEffect(() => {
@@ -31,11 +36,17 @@ export default function Results() {
 
   const fetchResults = async () => {
     try {
-      const response = await axios.get("/api/results");
+      const response = await expenseAPI.getResults();
       setData(response.data?.data || null);
       setLoading(false);
     } catch (error) {
-      toast.error("Failed to load results");
+      if (error.response?.status === 404) {
+        toast.error("No analysis yet for this account. Upload a file to get started.", {
+          id: NO_ANALYSIS_TOAST_ID,
+        });
+      } else {
+        toast.error("Failed to load results");
+      }
       setLoading(false);
     }
   };
@@ -43,14 +54,12 @@ export default function Results() {
   const handleDownloadReport = async () => {
     try {
       setDownloading(true);
-      const response = await axios.get("/api/report/download", {
-        responseType: "blob",
-      });
+      const response = await expenseAPI.downloadReport(downloadFormat);
 
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", "expense-analysis-report.txt");
+      link.setAttribute("download", `expense-analysis-report.${downloadFormat}`);
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -358,10 +367,33 @@ export default function Results() {
           {activeTab === "report" && (
             <div className="glass rounded-xl p-8 neon-box">
               <h3 className="text-2xl font-bold mb-6">AI-Generated Report</h3>
-              <div className="space-y-4 text-gray-300">
-                <div className="bg-white/5 rounded-lg p-4 border border-white/10 whitespace-pre-wrap leading-relaxed">
+              <div className="bg-white/5 rounded-lg p-6 border border-white/10">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    h1: ({ children }) => <h1 className="text-2xl font-bold text-white mb-4 mt-6">{children}</h1>,
+                    h2: ({ children }) => <h2 className="text-xl font-bold text-purple-300 mb-3 mt-5">{children}</h2>,
+                    h3: ({ children }) => <h3 className="text-lg font-semibold text-purple-200 mb-2 mt-4">{children}</h3>,
+                    p: ({ children }) => <p className="text-gray-300 leading-relaxed mb-3">{children}</p>,
+                    strong: ({ children }) => <strong className="text-white font-semibold">{children}</strong>,
+                    ul: ({ children }) => <ul className="list-disc list-inside text-gray-300 space-y-1 mb-3 ml-2">{children}</ul>,
+                    ol: ({ children }) => <ol className="list-decimal list-inside text-gray-300 space-y-1 mb-3 ml-2">{children}</ol>,
+                    li: ({ children }) => <li className="text-gray-300 leading-relaxed">{children}</li>,
+                    table: ({ children }) => (
+                      <div className="overflow-x-auto my-4">
+                        <table className="w-full text-sm border-collapse">{children}</table>
+                      </div>
+                    ),
+                    thead: ({ children }) => <thead className="bg-purple-500/20">{children}</thead>,
+                    th: ({ children }) => <th className="text-left text-purple-200 font-semibold px-3 py-2 border border-white/10">{children}</th>,
+                    td: ({ children }) => <td className="text-gray-300 px-3 py-2 border border-white/10">{children}</td>,
+                    tr: ({ children }) => <tr className="hover:bg-white/5 transition-colors">{children}</tr>,
+                    hr: () => <hr className="border-white/10 my-4" />,
+                    code: ({ children }) => <code className="bg-white/10 text-purple-200 px-1 rounded text-sm">{children}</code>,
+                  }}
+                >
                   {reportText}
-                </div>
+                </ReactMarkdown>
               </div>
               <button
                 onClick={handleDownloadReport}
@@ -369,8 +401,17 @@ export default function Results() {
                 className="mt-8 flex items-center gap-2 px-8 py-3 gradient-btn rounded-lg text-white font-semibold shadow-lg shadow-purple-500/50 disabled:opacity-60"
               >
                 <Download className="w-5 h-5" />
-                {downloading ? "Downloading..." : "Download Full Report"}
+                {downloading ? "Downloading..." : `Download (${downloadFormat.toUpperCase()})`}
               </button>
+              <select
+                value={downloadFormat}
+                onChange={(e) => setDownloadFormat(e.target.value)}
+                className="mt-3 px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-600/50 text-white"
+              >
+                <option value="txt">TXT</option>
+                <option value="pdf">PDF</option>
+                <option value="docx">DOCX</option>
+              </select>
             </div>
           )}
         </div>
